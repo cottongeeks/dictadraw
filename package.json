@@ -8,11 +8,11 @@
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "paper": "^0.17.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
