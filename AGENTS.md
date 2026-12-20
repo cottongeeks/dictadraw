@@ -5,7 +5,7 @@ write TypeScript that draws it with Paper.js, render it, look at the result, and
 revise until it matches the brief.
 
 ```text
-scene.ts → Paper.js → SVG → resvg → PNG → you look → scene.ts
+user dictates → you write scene.ts → Paper.js → SVG → resvg → PNG → you look → scene.ts
 ```
 
 ## Layout
