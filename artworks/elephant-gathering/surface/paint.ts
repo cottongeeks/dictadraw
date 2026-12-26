@@ -1,4 +1,4 @@
-import { crc32, deflateSync } from 'node:zlib'
+import { crc32 } from 'node:zlib'
 import { Resvg } from '@resvg/resvg-js'
 import paper from 'paper'
 import type { Random } from '../../../src/index.ts'
@@ -15,6 +15,32 @@ function field(rng: Random) {
     return (1 - t) * ((1 - s) * at(i, j) + s * at(i + 1, j))
       + t * ((1 - s) * at(i, j + 1) + s * at(i + 1, j + 1))
   }
+}
+
+// A zlib stream of uncompressed blocks. Node's deflate output depends on which
+// zlib it was built with (Nix links the system zlib, official builds bundle
+// Chromium's fork), so compressing would make the committed SVG differ by machine.
+function stored(data: Buffer) {
+  const blocks = Math.max(1, Math.ceil(data.length / 0xffff))
+  const out = Buffer.alloc(2 + 5 * blocks + data.length + 4)
+  out[0] = 0x78
+  out[1] = 0x01
+  let o = 2
+  for (let b = 0; b < blocks; b++) {
+    const part = data.subarray(b * 0xffff, (b + 1) * 0xffff)
+    out[o] = b === blocks - 1 ? 1 : 0
+    out.writeUInt16LE(part.length, o + 1)
+    out.writeUInt16LE(part.length ^ 0xffff, o + 3)
+    part.copy(out, o + 5)
+    o += 5 + part.length
+  }
+  let s1 = 1, s2 = 0
+  for (const byte of data) {
+    s1 = (s1 + byte) % 65521
+    s2 = (s2 + s1) % 65521
+  }
+  out.writeUInt32BE(s2 * 65536 + s1, o)
+  return out
 }
 
 // One byte per pixel describes pigment and coverage. Keeping the surface
@@ -43,7 +69,7 @@ function png(width: number, height: number, rows: Buffer) {
   return Buffer.concat([
     Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', header),
     chunk('PLTE', colors), chunk('tRNS', alpha),
-    chunk('IDAT', deflateSync(rows)), chunk('IEND', Buffer.alloc(0)),
+    chunk('IDAT', stored(rows)), chunk('IEND', Buffer.alloc(0)),
   ])
 }
 
