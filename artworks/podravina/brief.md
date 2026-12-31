@@ -8,6 +8,16 @@ Revision: the fifth render feels too clean. Break up precise contours and smooth
 
 Architecture: distinguish the farm, timber sheds and distant cottages by their construction, roof profiles and small signs of daily use.
 
+## Colour study: illuminated
+
+Keep the village and wood gatherer. Borrow the new reference’s Persian miniature colours and gilded botanical ornament: cobalt sky and water, vermilion fruit and flowers, antique gold branches, emerald foliage, luminous ivory. Let snow retreat from the fields so the colours have room. Preserve the approved winter scene separately.
+
+Balance the gold willows with a third open-branched gilded tree by the right-hand cottage in place of the dense golden foliage.
+
 ## Locked
+
+Illuminated study 8: preserve every object and its placement. The winter reference guides only colour and texture, especially the softly brushed cobalt sky and ivory clouds.
+
+Illuminated study 3: retain the composition, palette and snow coverage. Give gilding and reflected light a subtle polished sheen.
 
 Iteration 9 approved: keep the composition, painted surfaces, distinct village buildings and farmyard details.
